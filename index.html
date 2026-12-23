@@ -46,7 +46,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">7 个模块</span>
-        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">8 个已修复 (#1, #2, #6, #7, #9, #10, #11, #12)</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">9 个已修复 (#1, #2, #6, #7, #9, #10, #11, #12, #17)</span>
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">9 个未修复/部分修复</span>
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] font-medium">3 项待确认 / 下一步</span>
       </div>
@@ -120,25 +120,25 @@
           <button data-node="return" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3B. 返还 /return</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#5, #13, #16, #17</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#17 已修 · #5, #13, #16</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">(旧/新)反转、缺车间列、超上限待验</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">上限已拦截、接口通(提示未配库位)；(旧/新)仍反转</p>
           </button>
 
-          <button data-node="restock" class="flow-node text-left p-2.5 rounded-lg border border-[var(--success)] bg-[var(--background)] cursor-pointer transition">
+          <button data-node="restock" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3C. 新入库 /restock</span>
-              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-medium">#10 已修复 · #13</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#10 已修 · #13, #14</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">库位下拉位置已修复（TEST/LIFTER 已确认）</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">下拉已修复；点“新入库”同受 28081 卡死阻塞</p>
           </button>
 
           <button data-node="tasks" class="flow-node text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3D. 任务单 /tasks</span>
-              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">#6, #7 已修 · #8 部分</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">#6, #7 已修 · #8, #18</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">筛选/正整数校验/禁用撤销已修，7列表仍溢出</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">创建/撤销闭环通过；7列表溢出、撤销缺确认与自动刷新</p>
           </button>
 
           <button data-node="inventory" class="flow-node sm:col-span-2 text-left p-2.5 rounded-lg border border-[var(--success)] bg-[var(--background)] cursor-pointer transition">
@@ -268,9 +268,10 @@
             ]
           },
           {
-            step: 'Step 3：返还数量 -> [待真实造数后复测提交报错]',
+            step: 'Step 3：返还数量 & 最终“返还”提交 [已实测]',
             branches: [
-              { kind: 'low', label: '在持有行点 + 号超过持有上限', result: 'Bug #17 [低]：前端未限制上限；按业务确认最终提交时应能报错，待造数后实测验证' },
+              { kind: 'pass', label: '在持有行点 + 号超过持有上限(7) [已复测修复]', result: 'Bug #17 已修复：数量框不可手动输入，连续点 + 严格限制在 7' },
+              { kind: 'pass', label: '选 1 把点击“返还”提交 (POST /lgm/returnStocks)', result: '不卡 28081；接口返回 200 并提示“刀具[CLGR-D0300]库存位置未配置或库位已达到最大数量”（因 TEST/LIFTER 未配该物料库位）' },
               { kind: 'low', label: 'EN 模式查看返还去向文案', result: 'Bug #13：残留“从 CELL / DMG3000 返还至 TEST / LIFTER”' }
             ]
           }
@@ -279,13 +280,13 @@
       restock: {
         title: '3C. 新入库 (/restock) — 测试子流程图',
         route: '/restock',
-        hasCriticalHigh: false,
+        hasCriticalHigh: true,
         hasLogic: false,
         stages: [
           {
             step: '物料检索与选中（共 37 条）',
             branches: [
-              { kind: 'pass', label: '搜索并选中 CLGR-D0300', result: '检索准确，数量 +/- 调节正常' }
+              { kind: 'pass', label: '搜索并选中 CLGR-D0300 / CLGR-D0302', result: '检索准确，数量 +/- 调节正常' }
             ]
           },
           {
@@ -297,9 +298,9 @@
             ]
           },
           {
-            step: '安全边界：[未点最终“新入库”提交]',
+            step: '最终“新入库”提交 [已授权实测]',
             branches: [
-              { kind: 'pass', label: '确认表单可填后停止', result: '未触发立体库硬件入库动作' }
+              { kind: 'bug', label: '选 CLGR-D0302 数量 1 + 库位 SJ01T001W001D01 点“新入库”', result: 'Bug #14 [严重/阻塞]：未到入库写接口即轮询 :28081/api/sanjiDeviceStatus?deviceID=1（500 + CORS），弹窗无限转圈，库存未变' }
             ]
           }
         ]
@@ -325,10 +326,11 @@
             ]
           },
           {
-            step: '新建 PickList 弹窗 -> [未点“提交创建”/“撤销”]',
+            step: '新建 PickList 弹窗 & 撤销闭环 [已授权实测]',
             branches: [
-              { kind: 'pass', label: '输入数量 (0, 0) 点击 +', result: '正常拦截不允许添加' },
-              { kind: 'pass', label: '输入负数 (-5) 与小数 (1.5) 点击 + [已复测修复]', result: 'Bug #7 已修复：提示“数量必须为正整数”，未加入列表且提交按钮保持禁用' }
+              { kind: 'pass', label: '输入数量 (0, 0) / (-5, 1.5) 点击 + [已复测修复]', result: 'Bug #7 已修复：提示“数量必须为正整数”，未加入列表且提交按钮保持禁用' },
+              { kind: 'pass', label: 'CELL/DMG3000 + CLGR-D0302(新1) 点“提交创建”', result: 'POST /lgm/createPickList 200 OK，生成新单 PL2026122301593720261223180036（列表 8 -> 9）' },
+              { kind: 'low', label: '选中新建单点击“撤销”', result: 'Bug #18 [低]：POST /lgm/revokePickList 200 OK 撤销成功，但无二次确认弹窗、无提示且列表未自动刷新（需手动点“查询”才变回 8 条）' }
             ]
           }
         ]
