@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TDM-SKM 测试场景主流程图与子流程图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #64748b;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-5 text-xs">
+  <div class="max-w-6xl mx-auto space-y-4">
+    <!-- Header (compact) -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <h1 class="text-sm font-semibold">TDM-SKM 立体库终端 — 测试场景主流程图</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          http://allengray.pro:28085/ ｜ 登录码：1111（SAD2）｜ 点击左侧任意功能节点，右侧切换该功能的专属测试子流程图
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">7 个模块</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">1 个已修复 (#1)</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">12 个未修复</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] font-medium">3 个待确认逻辑</span>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs" id="filter-bar">
+        <button data-filter="all" class="filter-btn px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">全部节点</button>
+        <button data-filter="critical-high" class="filter-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">严重 / 高危缺陷</button>
+        <button data-filter="logic" class="filter-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">待确认逻辑</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[var(--success)] inline-block"></span>通过 / 已修复</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[var(--error)] inline-block"></span>严重/高危</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[var(--warning)] inline-block"></span>中危/待确认</span>
+      </div>
+    </div>
+
+    <!-- Main Grid: Base Flow Diagram (Left) + Function Sub-Diagram (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left: Base Flow Diagram -->
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider">主流程架构图（点击节点查看子流程）</div>
+
+        <!-- Layer 1: Login -->
+        <div class="flex flex-col items-center">
+          <button data-node="login" class="flow-node w-full sm:w-72 text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">1. 鉴权入口 /login</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-medium">#1 已修复 · #12, #13</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">1111 登录、无效码拦截已修复、小键盘、EN/中文</p>
+          </button>
+
+          <div class="w-0.5 h-3.5 bg-[var(--border)]"></div>
+          <div class="text-xs text-[var(--muted-foreground)] px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)]">登录成功 / 刷新保活</div>
+          <div class="w-0.5 h-3.5 bg-[var(--border)]"></div>
+
+          <!-- Layer 2: Home -->
+          <button data-node="home" class="flow-node w-full sm:w-72 text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold">2. 首页工作台 /</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">#11, #13</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">5 大模块入口、视口裁切、会话与退出</p>
+          </button>
+        </div>
+
+        <!-- Branching Connectors -->
+        <div class="hidden sm:flex items-center justify-center px-5">
+          <div class="w-full border-t border-[var(--border)] h-2.5 relative">
+            <div class="absolute left-0 top-0 w-0.5 h-2.5 bg-[var(--border)]"></div>
+            <div class="absolute left-1/4 top-0 w-0.5 h-2.5 bg-[var(--border)]"></div>
+            <div class="absolute left-1/2 top-0 w-0.5 h-2.5 bg-[var(--border)]"></div>
+            <div class="absolute left-3/4 top-0 w-0.5 h-2.5 bg-[var(--border)]"></div>
+            <div class="absolute right-0 top-0 w-0.5 h-2.5 bg-[var(--border)]"></div>
+          </div>
+        </div>
+
+        <!-- Layer 3: 5 Core Modules -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button data-node="pick" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-semibold">3A. 领取 /pick</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#3, #4</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">归属留空放行、0/0 无库存可领</p>
+          </button>
+
+          <button data-node="return" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-semibold">3B. 返还 /return</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#5, #13</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">(旧/新)表头反转、重复行与上限</p>
+          </button>
+
+          <button data-node="restock" class="flow-node text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-semibold">3C. 新入库 /restock</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)]">#10, #13</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">库位下拉遮挡按钮、库位范围</p>
+          </button>
+
+          <button data-node="tasks" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-semibold">3D. 任务单 /tasks</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#6, #7, #8</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">筛选无效、负/小数、已完成可撤销</p>
+          </button>
+
+          <button data-node="inventory" class="flow-node sm:col-span-2 text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-semibold">3E. 库存盘点 /inventory</span>
+              <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)]">#9, #13</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">级联筛选、整套刀标签失效、分页错字、缺加载态</p>
+          </button>
+        </div>
+
+        <!-- Layer 4: Global -->
+        <button data-node="global" class="flow-node w-full text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold">4. 全局横向检查（路由 / 布局 / 本地化）</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#2, #11, #13</span>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">直访子路由 IIS 404、顶部 28px 裁切、EN 残留中文、favicon 404</p>
+        </button>
+      </div>
+
+      <!-- Right: Function Sub-Diagram Panel -->
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3" id="subdiagram-panel">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const NODES = {
+      login: {
+        title: '1. 鉴权入口 (/login) — 测试子流程图',
+        route: '/login',
+        hasCriticalHigh: false,
+        hasLogic: false,
+        stages: [
+          {
+            step: '入口页面渲染 & 小键盘',
+            branches: [
+              { kind: 'pass', label: '点击数字 1/2、退格、清空', result: '输入框与登录按钮启用/禁用联动正常' },
+              { kind: 'warn', label: '输入 1111 + 检查前缀标签 [复测仍存在]', result: 'Bug #12：仍为 type="text" 明文显示；“登录码/Login Code”折成两行' },
+              { kind: 'low', label: '切换 EN / 中文 + 控制台 [复测仍存在]', result: 'Bug #13：退格按钮缺无障碍名；favicon.ico 404；EN 错误弹窗仍为中文' }
+            ]
+          },
+          {
+            step: '登录码提交校验',
+            branches: [
+              { kind: 'pass', label: '输入纯空格 "   "', result: '登录按钮保持禁用，阻止提交' },
+              { kind: 'pass', label: '输入有效登录码 1111 [已复测]', result: '成功进入首页 /（操作员：SAD2，成本中心：--）' },
+              { kind: 'pass', label: '输入无效码 999999 / abc!@# [已复测]', result: 'Bug #1 已修复：拦截登录并留在 /login，提示“用户编码不存在或未绑定用户”' }
+            ]
+          }
+        ]
+      },
+      home: {
+        title: '2. 首页工作台 (/) — 测试子流程图',
+        route: '/',
+        hasCriticalHigh: false,
+        hasLogic: false,
+        stages: [
+          {
+            step: '页面视口与头部信息',
+            branches: [
+              { kind: 'warn', label: '1280×712 视口按 Home 滚至顶部', result: 'Bug #11：1024×768 容器使顶部栏位于 y:-28，上缘被裁切' },
+              { kind: 'low', label: '切换 EN 模式检查头部', result: 'Bug #13：残留中文全角冒号与“Cost Center：立体库”' }
+            ]
+          },
+          {
+            step: '会话保持与模块分发',
+            branches: [
+              { kind: 'pass', label: '刷新首页 / 与点击退出登录', result: '会话可保持；退出后正常返回 /login' },
+              { kind: 'pass', label: '点击 5 大功能磁贴', result: '分别正常跳转至 /pick、/return、/restock、/tasks、/inventory' }
+            ]
+          }
+        ]
+      },
+      pick: {
+        title: '3A. 领取 (/pick) — 测试子流程图',
+        route: '/pick',
+        hasCriticalHigh: true,
+        hasLogic: true,
+        stages: [
+          {
+            step: 'Step 1：归属信息（成本中心 / 车间 / 领用人）',
+            branches: [
+              { kind: 'bug', label: '全部字段留空 -> 点下一步', result: 'Bug #4 [高]：未拦截，直接放行至 Step 2 并显示“去向: 未指定”' },
+              { kind: 'pass', label: '选 CELL 成本中心', result: '正确级联 3 个车间（含 DMG3000 CELL）' },
+              { kind: 'logic', label: '选 TEST 成本中心', result: '待确认 3：车间下拉为空（而 /inventory 下 TEST 有 5 个库房）' }
+            ]
+          },
+          {
+            step: 'Step 2：选择物料（单件组件 / 整套刀 + 搜索）',
+            branches: [
+              { kind: 'bug', label: '选 0/0 无库存物料 CLGR-D0300', result: 'Bug #3 [高]：允许选中并进入 Step 3' },
+              { kind: 'logic', label: '查看 CLGR-D0302 库存（7 / 15）', result: '待确认 1：与 /inventory（旧6 / 新20）不一致' }
+            ]
+          },
+          {
+            step: 'Step 3：数量确认 -> [安全停止：未点提交领取]',
+            branches: [
+              { kind: 'bug', label: '在 0/0 物料上连续点击 + 号', result: 'Bug #3 [高]：数量可累加至 3 及以上，且“领取”按钮可用' },
+              { kind: 'low', label: 'EN 模式查看第 3 步详情', result: 'Bug #13：残留“单件组件 (IDTYPE=1)”、“从 TEST / LIFTER 领出”' }
+            ]
+          }
+        ]
+      },
+      return: {
+        title: '3B. 返还 (/return) — 测试子流程图',
+        route: '/return',
+        hasCriticalHigh: true,
+        hasLogic: true,
+        stages: [
+          {
+            step: 'Step 1：选择来源（COSTUNIT / WORKPLACE）',
+            branches: [
+              { kind: 'pass', label: '未选成本中心 -> 点下一步 / 步骤条', result: '按钮禁用且不可越级跳转' },
+              { kind: 'low', label: '点击 WORKPLACE 文本框 & EN 模式', result: 'Bug #13：需点右箭头才展开；EN 模式暴露 COSTUNIT/WORKPLACE' }
+            ]
+          },
+          {
+            step: 'Step 2：查看持有物料（CELL / DMG3000）',
+            branches: [
+              { kind: 'bug', label: '核对“持有数量 (旧/新)”列', result: 'Bug #5 [高]：显示 0 / 7，与实际（旧7/新0）顺序相反' },
+              { kind: 'logic', label: '观察 CLGR-D0300 行数与搜索前后', result: '待确认 2：初始 2 行（0/2 与 0/7），搜索 D0300 后变 1 行' }
+            ]
+          },
+          {
+            step: 'Step 3：返还数量 -> [安全停止：未点提交返还]',
+            branches: [
+              { kind: 'logic', label: '在 0/2 行上点击 + 号至 4', result: '待确认 2：返还数量未受当前持有量上限限制' },
+              { kind: 'low', label: 'EN 模式查看返还去向文案', result: 'Bug #13：残留“从 CELL / DMG3000 返还至 TEST / LIFTER”' }
+            ]
+          }
+        ]
+      },
+      restock: {
+        title: '3C. 新入库 (/restock) — 测试子流程图',
+        route: '/restock',
+        hasCriticalHigh: false,
+        hasLogic: true,
+        stages: [
+          {
+            step: '物料检索与选中（共 37 条）',
+            branches: [
+              { kind: 'pass', label: '搜索并选中 CLGR-D0300', result: '检索准确，数量 +/- 调节正常' }
+            ]
+          },
+          {
+            step: '归属与库位号选择（80 个 SJ01T... 库位）',
+            branches: [
+              { kind: 'warn', label: '展开“库位号（选填）”下拉框', result: 'Bug #10 [中]：菜单向上展开遮挡 − 按钮与数量框，且标签折行' },
+              { kind: 'logic', label: '切换右上角成本中心后再看库位', result: '待确认 3：仍固定显示 TEST / LIFTER 库位' },
+              { kind: 'low', label: 'EN 模式检查输入框占位符', result: 'Bug #13：暴露 COSTUNIT (TEST)、WORKPLACE (LIFTER)' }
+            ]
+          },
+          {
+            step: '安全边界：[未点最终“新入库”提交]',
+            branches: [
+              { kind: 'pass', label: '确认表单可填后停止', result: '未触发立体库硬件入库动作' }
+            ]
+          }
+        ]
+      },
+      tasks: {
+        title: '3D. 任务单领取 (/tasks) — 测试子流程图',
+        route: '/tasks',
+        hasCriticalHigh: true,
+        hasLogic: false,
+        stages: [
+          {
+            step: '任务单列表筛选与搜索（共 8 条）',
+            branches: [
+              { kind: 'bug', label: '点击“待领取” / “已完成”标签', result: 'Bug #6 [高]：筛选无效，仍显示全部 8 条混合状态数据' },
+              { kind: 'warn', label: '检查左侧单号与搜索框占位符', result: 'Bug #8 [中]：长单号截断；占位符误写为“检索物料 ID / 名称”' }
+            ]
+          },
+          {
+            step: '明细表查看（选中已完成单 TEST001...）',
+            branches: [
+              { kind: 'warn', label: '检查“撤销”按钮与 7 列表格宽度', result: 'Bug #8 [中]：已完成单仍可点“撤销”；明细表横向溢出裁切列' }
+            ]
+          },
+          {
+            step: '新建 PickList 弹窗 -> [未点“提交创建”/“撤销”]',
+            branches: [
+              { kind: 'pass', label: '输入数量 (0, 0) 点击 +', result: '正常拦截不允许添加' },
+              { kind: 'bug', label: '输入负数 (-5) 与小数 (1.5) 点击 +', result: 'Bug #7 [高]：校验缺失，成功将 1.5 / -5 加入明细列表' }
+            ]
+          }
+        ]
+      },
+      inventory: {
+        title: '3E. 库存盘点 (/inventory) — 测试子流程图',
+        route: '/inventory',
+        hasCriticalHigh: false,
+        hasLogic: false,
+        stages: [
+          {
+            step: '多条件筛选与关键词查询',
+            branches: [
+              { kind: 'pass', label: '选 TEST 成本中心 + 搜索 M8 / ZZZZ_NONE + 重置', result: '级联出 5 个库房，搜索命中/空态与重置均正常' },
+              { kind: 'warn', label: '点击“整套刀”标签 + 查询', result: 'Bug #9 [中]：未过滤，仍显示“单件组件”记录' }
+            ]
+          },
+          {
+            step: '分页与异步加载（共 20 条，2 页）',
+            branches: [
+              { kind: 'low', label: '翻页与点击查询观察反馈', result: 'Bug #13：按钮误为“上一步/下一步”；缺少加载中提示' }
+            ]
+          }
+        ]
+      },
+      global: {
+        title: '4. 全局横向测试 — 测试子流程图',
+        route: '全局',
+        hasCriticalHigh: true,
+        hasLogic: false,
+        stages: [
+          {
+            step: 'SPA 路由直访与浏览器刷新',
+            branches: [
+              { kind: 'bug', label: '直接访问 /login、/inventory 或刷新子页', result: 'Bug #2 [高]：IIS 返回 404 Not Found（缺少 SPA 回退规则）' }
+            ]
+          },
+          {
+            step: '触摸屏视口适配（1280×712）',
+            branches: [
+              { kind: 'warn', label: '检查全局 1024×768 居中容器', result: 'Bug #11 [中]：顶部栏 y:-28 被裁切，底部栏溢出' }
+            ]
+          },
+          {
+            step: '双语本地化（EN / 中文）与控制台',
+            branches: [
+              { kind: 'low', label: '遍历所有模块切换 EN', result: 'Bug #13：多处残留中文、全角冒号、原始字段名及 favicon 404' }
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentNode = 'login';
+
+    function badgeFor(kind) {
+      if (kind === 'pass') return '<span class="px-1.5 py-0.5 rounded border border-[var(--success)] text-[var(--success)] font-medium">通过</span>';
+      if (kind === 'bug') return '<span class="px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)] font-medium">严重/高危</span>';
+      if (kind === 'warn') return '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">中危</span>';
+      if (kind === 'logic') return '<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-medium">待确认</span>';
+      return '<span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">低危</span>';
+    }
+
+    function borderFor(kind) {
+      if (kind === 'pass') return 'border-[var(--success)]';
+      if (kind === 'bug') return 'border-[var(--error)]';
+      if (kind === 'warn' || kind === 'logic') return 'border-[var(--warning)]';
+      return 'border-[var(--border)]';
+    }
+
+    function renderSubDiagram(key) {
+      const data = NODES[key];
+      const panel = document.getElementById('subdiagram-panel');
+
+      panel.innerHTML = `
+        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+          <h2 class="text-sm font-semibold">${data.title}</h2>
+          <span class="font-mono text-xs px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${data.route}</span>
+        </div>
+
+        <div class="space-y-3">
+          ${data.stages.map((st, idx) => `
+            <div class="space-y-2">
+              <!-- Stage Box -->
+              <div class="px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--primary)] font-semibold text-xs flex items-center justify-between">
+                <span>${st.step}</span>
+                <span class="text-[var(--muted-foreground)] font-normal">阶段 ${idx + 1}</span>
+              </div>
+
+              <!-- Branching Tree -->
+              <div class="pl-4 ml-3 border-l-2 border-[var(--border)] space-y-2">
+                ${st.branches.map(b => `
+                  <div class="relative p-2.5 rounded-lg bg-[var(--background)] border ${borderFor(b.kind)} space-y-1">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                      <span class="font-medium text-xs">├─► ${b.label}</span>
+                      ${badgeFor(b.kind)}
+                    </div>
+                    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed pl-4">${b.result}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${idx < data.stages.length - 1 ? '<div class="flex justify-center text-[var(--muted-foreground)] text-xs">↓</div>' : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.querySelectorAll('.flow-node').forEach(el => {
+        const selected = el.dataset.node === key;
+        el.classList.toggle('ring-2', selected);
+        el.classList.toggle('ring-[var(--primary)]', selected);
+      });
+    }
+
+    function applyFilter(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'filter-btn px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer'
+          : 'filter-btn px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer';
+      });
+
+      document.querySelectorAll('.flow-node').forEach(el => {
+        const data = NODES[el.dataset.node];
+        let show = true;
+        if (filter === 'critical-high') show = data.hasCriticalHigh;
+        if (filter === 'logic') show = data.hasLogic;
+        el.classList.toggle('opacity-35', !show);
+      });
+    }
+
+    document.querySelectorAll('.flow-node').forEach(el => {
+      el.addEventListener('click', () => {
+        currentNode = el.dataset.node;
+        renderSubDiagram(currentNode);
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    renderSubDiagram(currentNode);
+  </script>
+</body>
+</html>
