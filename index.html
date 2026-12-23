@@ -47,7 +47,7 @@
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">7 个模块</span>
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">9 个已修复 (#1, #2, #6, #7, #9, #10, #11, #12, #17)</span>
-        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">9 个未修复/部分修复</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">12 个未修复/部分修复</span>
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] font-medium">3 项待确认 / 下一步</span>
       </div>
     </div>
@@ -112,17 +112,17 @@
           <button data-node="pick" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3A. 领取 /pick</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#3, #4, #14, #15</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#3, #4, #14, #15, #19</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">28081 卡死、库存 7/15 错、0/0 可领、空去向</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">28081 卡死、getStockCount 脏数据、先旧却扣新</p>
           </button>
 
           <button data-node="return" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3B. 返还 /return</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#17 已修 · #5, #13, #16</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#17 已修 · #5, #16, #20</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">上限已拦截、接口通(提示未配库位)；(旧/新)仍反转</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">上限已修；(旧/新)反转、无车间提交报错 CELL-</p>
           </button>
 
           <button data-node="restock" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
@@ -153,10 +153,10 @@
         <!-- Layer 4: Global -->
         <button data-node="global" class="flow-node w-full text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold">4. 全局横向检查（路由 / 布局 / 本地化 / TDM 台账）</span>
-            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#2, #11 已修 · #13, #14</span>
+            <span class="text-xs font-semibold">4. 全局横向检查（路由 / 布局 / 本地化 / TDM 流水）</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#2, #11 已修 · #14, #21</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">直访 200 与顶部裁切已修；28081 阻塞未修、TDM 标准模块待核</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">直访/裁切已修；28081 阻塞、TDM 领取历史未见 Web 流水</p>
         </button>
       </div>
 
@@ -240,7 +240,8 @@
             step: 'Step 3：数量确认 & 点击“领取” [已授权实测]',
             branches: [
               { kind: 'bug', label: '在 0/0 物料上连续点击 + 号', result: 'Bug #3 [高]：数量可累加至 3 及以上，且“领取”按钮可用' },
-              { kind: 'bug', label: 'CLGR-D0302 选 1 把点击“领取”提交 [新发现阻塞]', result: 'Bug #14 [严重/阻塞]：轮询 :28081/api/sanjiDeviceStatus?deviceID=1 返回 500 + CORS 阻塞，弹窗无限转圈卡死' },
+              { kind: 'bug', label: 'CLGR-D0302 选 1 把点击“领取”提交 [Mock 28081 实测]', result: 'Bug #14 [严重/阻塞]：真实环境仍被 :28081 500/CORS 阻塞；Mock 返回 "1" 后可过账 (issueStocks 200)' },
+              { kind: 'bug', label: '核对扣减库位与新旧数量 [新发现]', result: 'Bug #19 [高]：提示“先领旧刀”却选中无旧刀的 SJ01T001W001D01(旧0/新10)，/pick 变为 7/14(扣新刀) 而 CELL/DMG3000 却记为旧刀 1' },
               { kind: 'logic', label: '确认 :28081 升降机状态服务', result: '待确认 B：需确认是待开发修复还是测试环境未启动模拟服务' },
               { kind: 'low', label: 'EN 模式查看第 3 步详情', result: 'Bug #13：残留“单件组件 (IDTYPE=1)”、“从 TEST / LIFTER 领出”' }
             ]
@@ -271,7 +272,8 @@
             step: 'Step 3：返还数量 & 最终“返还”提交 [已实测]',
             branches: [
               { kind: 'pass', label: '在持有行点 + 号超过持有上限(7) [已复测修复]', result: 'Bug #17 已修复：数量框不可手动输入，连续点 + 严格限制在 7' },
-              { kind: 'pass', label: '选 1 把点击“返还”提交 (POST /lgm/returnStocks)', result: '不卡 28081；接口返回 200 并提示“刀具[CLGR-D0300]库存位置未配置或库位已达到最大数量”（因 TEST/LIFTER 未配该物料库位）' },
+              { kind: 'bug', label: '未选车间(CELL/)直接提交“返还” [新发现]', result: 'Bug #20 [高]：POST /lgm/returnStocks 报错“成本中心(领出)[CELL-]不存在!”' },
+              { kind: 'pass', label: '选全 CELL/DMG3000 返还 CLGR-D0302(1 把)', result: 'POST /lgm/returnStocks 返回 200 操作成功，CELL/DMG3000 持有记录已核销' },
               { kind: 'low', label: 'EN 模式查看返还去向文案', result: 'Bug #13：残留“从 CELL / DMG3000 返还至 TEST / LIFTER”' }
             ]
           }
@@ -381,10 +383,10 @@
             ]
           },
           {
-            step: 'TDM 桌面端同库台账核对（标准应用，非 STO）',
+            step: 'TDM 桌面端同库台账与原始流水核对（标准应用，非 STO）',
             branches: [
-              { kind: 'pass', label: '核对 TEST / LIFTER 下 CLGR-D0302 台账', result: 'TDM 库位合计 26（10+16），与 /inventory（旧6/新20）一致' },
-              { kind: 'logic', label: '下一步：TDM 标准应用造数与台账闭环验证', result: '待确认 C：待确认是否用 TDM 标准应用（仓库管理/库房控制）进行领出造数并核对台账' }
+              { kind: 'pass', label: '核对 TEST / LIFTER 下 CLGR-D0302 静态库存', result: 'TDM 库位合计 26（10+16），与 /inventory（旧6/新20）一致' },
+              { kind: 'bug', label: '仓库管理 -> 评估 -> 领取历史 核对 Raw Transaction [新发现阻塞]', result: 'Bug #21 [严重/阻塞]：查询 TEST/LIFTER 与 CELL/DMG3000 (12/12~12/31/2026) 均为空（0 条），Web 端 issueStocks/returnStocks 未写入 TDM 标准领取历史流水' }
             ]
           }
         ]
