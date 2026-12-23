@@ -47,8 +47,8 @@
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)]">7 个模块</span>
         <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">1 个已修复 (#1)</span>
-        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">12 个未修复</span>
-        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] font-medium">3 个待确认逻辑</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--error)] font-medium">16 个未修复</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--warning)] font-medium">3 项待确认 / 下一步</span>
       </div>
     </div>
 
@@ -112,17 +112,17 @@
           <button data-node="pick" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3A. 领取 /pick</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#3, #4</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#3, #4, #14, #15</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">归属留空放行、0/0 无库存可领</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">28081 卡死、库存 7/15 错、0/0 可领、空去向</p>
           </button>
 
           <button data-node="return" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-xs font-semibold">3B. 返还 /return</span>
-              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#5, #13</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#5, #13, #16, #17</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">(旧/新)表头反转、重复行与上限</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">(旧/新)反转、缺车间列、超上限待验</p>
           </button>
 
           <button data-node="restock" class="flow-node text-left p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)] cursor-pointer transition">
@@ -130,7 +130,7 @@
               <span class="text-xs font-semibold">3C. 新入库 /restock</span>
               <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)]">#10, #13</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">库位下拉遮挡按钮、库位范围</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">库位下拉遮挡按钮（TEST/LIFTER 已确认）</p>
           </button>
 
           <button data-node="tasks" class="flow-node text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
@@ -153,10 +153,10 @@
         <!-- Layer 4: Global -->
         <button data-node="global" class="flow-node w-full text-left p-2.5 rounded-lg border border-[var(--error)] bg-[var(--background)] cursor-pointer transition">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold">4. 全局横向检查（路由 / 布局 / 本地化）</span>
-            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#2, #11, #13</span>
+            <span class="text-xs font-semibold">4. 全局横向检查（路由 / 布局 / 本地化 / TDM 台账）</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--error)] text-[var(--primary-foreground)]">#2, #11, #13, #14</span>
           </div>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">直访子路由 IIS 404、顶部 28px 裁切、EN 残留中文、favicon 404</p>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">直访 404、顶部 28px 裁切、28081 服务 500/CORS、TDM 标准模块核对</p>
         </button>
       </div>
 
@@ -225,21 +225,23 @@
             step: 'Step 1：归属信息（成本中心 / 车间 / 领用人）',
             branches: [
               { kind: 'bug', label: '全部字段留空 -> 点下一步', result: 'Bug #4 [高]：未拦截，直接放行至 Step 2 并显示“去向: 未指定”' },
-              { kind: 'pass', label: '选 CELL 成本中心', result: '正确级联 3 个车间（含 DMG3000 CELL）' },
-              { kind: 'logic', label: '选 TEST 成本中心', result: '待确认 3：车间下拉为空（而 /inventory 下 TEST 有 5 个库房）' }
+              { kind: 'pass', label: '选 CELL / TEST 成本中心 [已复测]', result: 'CELL 级联 3 个车间；TEST 已正常级联 5 个库房（CABINET/CRIB/LIFTER/MAINTEN/TOOLCAB）' },
+              { kind: 'logic', label: '选 TEST -> LIFTER 作为去向', result: '待确认 A：允许库位流转，但需确认是否允许“从 TEST/LIFTER 领出 至 TEST/LIFTER”' }
             ]
           },
           {
             step: 'Step 2：选择物料（单件组件 / 整套刀 + 搜索）',
             branches: [
               { kind: 'bug', label: '选 0/0 无库存物料 CLGR-D0300', result: 'Bug #3 [高]：允许选中并进入 Step 3' },
-              { kind: 'logic', label: '查看 CLGR-D0302 库存（7 / 15）', result: '待确认 1：与 /inventory（旧6 / 新20）不一致' }
+              { kind: 'bug', label: '核对 CLGR-D0302 库存（7 / 15）[TDM 台账已核对]', result: 'Bug #15 [高]：/inventory 与 TDM 台账均显示旧6/新20(共26)，/pick 却显示 7/15' }
             ]
           },
           {
-            step: 'Step 3：数量确认 -> [安全停止：未点提交领取]',
+            step: 'Step 3：数量确认 & 点击“领取” [已授权实测]',
             branches: [
               { kind: 'bug', label: '在 0/0 物料上连续点击 + 号', result: 'Bug #3 [高]：数量可累加至 3 及以上，且“领取”按钮可用' },
+              { kind: 'bug', label: 'CLGR-D0302 选 1 把点击“领取”提交 [新发现阻塞]', result: 'Bug #14 [严重/阻塞]：轮询 :28081/api/sanjiDeviceStatus?deviceID=1 返回 500 + CORS 阻塞，弹窗无限转圈卡死' },
+              { kind: 'logic', label: '确认 :28081 升降机状态服务', result: '待确认 B：需确认是待开发修复还是测试环境未启动模拟服务' },
               { kind: 'low', label: 'EN 模式查看第 3 步详情', result: 'Bug #13：残留“单件组件 (IDTYPE=1)”、“从 TEST / LIFTER 领出”' }
             ]
           }
@@ -249,7 +251,7 @@
         title: '3B. 返还 (/return) — 测试子流程图',
         route: '/return',
         hasCriticalHigh: true,
-        hasLogic: true,
+        hasLogic: false,
         stages: [
           {
             step: 'Step 1：选择来源（COSTUNIT / WORKPLACE）',
@@ -262,13 +264,13 @@
             step: 'Step 2：查看持有物料（CELL / DMG3000）',
             branches: [
               { kind: 'bug', label: '核对“持有数量 (旧/新)”列', result: 'Bug #5 [高]：显示 0 / 7，与实际（旧7/新0）顺序相反' },
-              { kind: 'logic', label: '观察 CLGR-D0300 行数与搜索前后', result: '待确认 2：初始 2 行（0/2 与 0/7），搜索 D0300 后变 1 行' }
+              { kind: 'warn', label: '仅选 CELL（不选车间）进第 2 步 [已定位]', result: 'Bug #16 [中]：同时列出 0/2 与 0/7 两行 CLGR-D0300，因缺 WORKPLACE 列无法区分归属机床（选 DMG3000 仅 1 行 0/7）' }
             ]
           },
           {
-            step: 'Step 3：返还数量 -> [安全停止：未点提交返还]',
+            step: 'Step 3：返还数量 -> [待真实造数后复测提交报错]',
             branches: [
-              { kind: 'logic', label: '在 0/2 行上点击 + 号至 4', result: '待确认 2：返还数量未受当前持有量上限限制' },
+              { kind: 'low', label: '在持有行点 + 号超过持有上限', result: 'Bug #17 [低]：前端未限制上限；按业务确认最终提交时应能报错，待造数后实测验证' },
               { kind: 'low', label: 'EN 模式查看返还去向文案', result: 'Bug #13：残留“从 CELL / DMG3000 返还至 TEST / LIFTER”' }
             ]
           }
@@ -278,7 +280,7 @@
         title: '3C. 新入库 (/restock) — 测试子流程图',
         route: '/restock',
         hasCriticalHigh: false,
-        hasLogic: true,
+        hasLogic: false,
         stages: [
           {
             step: '物料检索与选中（共 37 条）',
@@ -290,7 +292,7 @@
             step: '归属与库位号选择（80 个 SJ01T... 库位）',
             branches: [
               { kind: 'warn', label: '展开“库位号（选填）”下拉框', result: 'Bug #10 [中]：菜单向上展开遮挡 − 按钮与数量框，且标签折行' },
-              { kind: 'logic', label: '切换右上角成本中心后再看库位', result: '待确认 3：仍固定显示 TEST / LIFTER 库位' },
+              { kind: 'pass', label: '库位固定为 TEST / LIFTER [逻辑已确认]', result: '符合预期：新入库仅允许入 stock 类型成本中心（TEST / LIFTER）' },
               { kind: 'low', label: 'EN 模式检查输入框占位符', result: 'Bug #13：暴露 COSTUNIT (TEST)、WORKPLACE (LIFTER)' }
             ]
           },
@@ -352,10 +354,10 @@
         ]
       },
       global: {
-        title: '4. 全局横向测试 — 测试子流程图',
+        title: '4. 全局横向测试与 TDM 台账 — 测试子流程图',
         route: '全局',
         hasCriticalHigh: true,
-        hasLogic: false,
+        hasLogic: true,
         stages: [
           {
             step: 'SPA 路由直访与浏览器刷新',
@@ -373,6 +375,13 @@
             step: '双语本地化（EN / 中文）与控制台',
             branches: [
               { kind: 'low', label: '遍历所有模块切换 EN', result: 'Bug #13：多处残留中文、全角冒号、原始字段名及 favicon 404' }
+            ]
+          },
+          {
+            step: 'TDM 桌面端同库台账核对（标准应用，非 STO）',
+            branches: [
+              { kind: 'pass', label: '核对 TEST / LIFTER 下 CLGR-D0302 台账', result: 'TDM 库位合计 26（10+16），与 /inventory（旧6/新20）一致' },
+              { kind: 'logic', label: '下一步：TDM 标准应用造数与台账闭环验证', result: '待确认 C：待确认是否用 TDM 标准应用（仓库管理/库房控制）进行领出造数并核对台账' }
             ]
           }
         ]
